@@ -1,8 +1,9 @@
 package com.angel.habittracker;
+
 import org.springframework.stereotype.Service;
 import java.util.List;
-@Service
 
+@Service
 public class HabitService {
     private final HabitRepository repository;
 
@@ -11,12 +12,10 @@ public class HabitService {
     }
 
     public List<HabitResponse> findAll(String name) {
-        if(name == null) {
-            return repository.findAll().stream()
-                    .map(h -> toResponse(h)).toList();
-        }
-        return repository.findByNameContaining(name).stream()
-                .map(h -> toResponse(h)).toList();
+        List<Habit> habits = (name == null)
+                ? repository.findAll()
+                : repository.findByNameContainingIgnoreCase(name);
+        return habits.stream().map(h -> toResponse(h)).toList();
     }
 
     private HabitResponse toResponse(Habit habit){
@@ -29,23 +28,28 @@ public class HabitService {
         return toResponse(habit);
     }
 
+    public List<HabitResponse> findByFrequency(String frequency) {
+        List<Habit> habits = repository.findByFrequency(frequency);
+        return habits.stream().map(h -> toResponse(h)).toList();
+    }
+
     public HabitResponse create(HabitRequest request) {
         Habit habit = new Habit(null, request.name(),  request.frequency());
         Habit saved = repository.save(habit);
         return toResponse(saved);
     }
 
-    public int count() {
+    public Long count() {
         return repository.count();
     }
 
     public HabitResponse update(Long id, HabitRequest request){
-        if(repository.existsById(id)){
-            Habit habit = new Habit(id, request.name(), request.frequency());
-            repository.save(habit);
-            return toResponse(habit);
+        if(!repository.existsById(id)){
+            throw new HabitNotFoundException(id);
         }
-        throw new HabitNotFoundException(id);
+        Habit habit = new Habit(id, request.name(), request.frequency());
+        Habit saved = repository.save(habit);
+        return toResponse(saved);
     }
 
     public void delete(Long id){

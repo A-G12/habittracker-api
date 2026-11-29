@@ -23,7 +23,7 @@ public class HabitController {
     }
 
     @GetMapping("/count")
-    public int getCount() {
+    public long getCount() {
         return service.count();
     }
 
@@ -31,6 +31,9 @@ public class HabitController {
     public HabitResponse getById(@PathVariable Long id) {
         return service.findById(id);
     }
+
+    @GetMapping("/frequency/{frequency}")
+    public List<HabitResponse> getByFrequency(@PathVariable String frequency) { return service.findByFrequency(frequency); }
 
     @PostMapping
     public ResponseEntity<HabitResponse> create(@Valid @RequestBody HabitRequest request){

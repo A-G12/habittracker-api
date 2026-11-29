@@ -1,13 +1,21 @@
 package com.angel.habittracker;
 
+import jakarta.persistence.*;
+
+@Entity
+@Table(name = "habits")
 public class Habit {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @Column(nullable = false, length = 50)
     private String name;
 
-    private String frequency;   // "DAILY", "WEEKLY"... (en la capa 3 será un enum)
+    @Column(nullable = false)
+    private String frequency;
 
-    public Habit() { }          // ← Jackson lo necesita para leer el JSON
+    public Habit() { }
 
     public Habit(Long id, String name, String frequency) {
         this.id = id;

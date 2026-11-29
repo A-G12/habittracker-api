@@ -29,4 +29,10 @@ public class GlobalExceptionHandler {
         ValidationErrorResponse body = new ValidationErrorResponse(400, errors, LocalDateTime.now());
         return ResponseEntity.badRequest().body(body);
     }
+
+    @ExceptionHandler(DuplicateLogException.class)
+    public ResponseEntity<ErrorResponse> handleDuplicateLog(DuplicateLogException ex) {
+        ErrorResponse body = new ErrorResponse(409, ex.getMessage(), LocalDateTime.now());
+        return ResponseEntity.status(HttpStatus.CONFLICT).body(body);
+    }
 }

@@ -1,14 +1,17 @@
 package com.angel.habittracker;
 
+import jakarta.transaction.Transactional;
 import org.springframework.stereotype.Service;
 import java.util.List;
 
 @Service
 public class HabitService {
     private final HabitRepository repository;
+    private final HabitLogRepository logRepository;
 
-    public HabitService(HabitRepository repository) {
+    public HabitService(HabitRepository repository, HabitLogRepository logRepository) {
         this.repository = repository;
+        this.logRepository = logRepository;
     }
 
     public List<HabitResponse> findAll(String name) {
@@ -52,10 +55,13 @@ public class HabitService {
         return toResponse(saved);
     }
 
+    @Transactional
     public void delete(Long id){
         if(!repository.existsById(id)){
             throw new HabitNotFoundException(id);
         }
+        logRepository.deleteByHabitId(id);
         repository.deleteById(id);
     }
+
 }

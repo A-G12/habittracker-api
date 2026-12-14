@@ -35,4 +35,10 @@ public class GlobalExceptionHandler {
         ErrorResponse body = new ErrorResponse(409, ex.getMessage(), LocalDateTime.now());
         return ResponseEntity.status(HttpStatus.CONFLICT).body(body);
     }
+
+    @ExceptionHandler(FutureDateException.class)
+    public ResponseEntity<ErrorResponse> handleFutureDate(FutureDateException ex) {
+        ErrorResponse body = new ErrorResponse(400, ex.getMessage(), LocalDateTime.now());
+        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(body);
+    }
 }

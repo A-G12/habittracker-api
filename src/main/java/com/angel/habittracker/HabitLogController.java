@@ -1,5 +1,6 @@
 package com.angel.habittracker;
 
+import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
@@ -17,12 +18,17 @@ public class HabitLogController {
     }
 
     @PostMapping
-    public ResponseEntity<HabitLogResponse> logToday(@PathVariable Long habitId) {
-        return ResponseEntity.status(HttpStatus.CREATED).body(service.logToday(habitId));
+    public ResponseEntity<HabitLogResponse> log(@PathVariable Long habitId, @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate date) {
+        return ResponseEntity.status(HttpStatus.CREATED).body(service.log(habitId, date));
     }
 
     @GetMapping
     public List<HabitLogResponse> getLogs(@PathVariable Long habitId) {
         return service.findByHabit(habitId);
+    }
+
+    @GetMapping("/streak")
+    public StreakResponse getStreak(@PathVariable Long habitId) {
+        return service.getStreak(habitId);
     }
 }

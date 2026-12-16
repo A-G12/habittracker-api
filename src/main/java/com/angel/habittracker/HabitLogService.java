@@ -16,14 +16,14 @@ public class HabitLogService {
 
     public HabitLogResponse log(Long habitId, LocalDate date) {
         LocalDate day = (date == null) ? LocalDate.now() : date;
-        if(day.isAfter(LocalDate.now())) { throw new FutureDateException(habitId, date);}
+        if(day.isAfter(LocalDate.now())) { throw new FutureDateException(habitId, day);}
         Habit habit = habitRepository.findById(habitId).orElseThrow(() -> new HabitNotFoundException(habitId));
 
-        if(logRepository.existsByHabitIdAndDate(habitId, date)) {
+        if(logRepository.existsByHabitIdAndDate(habitId, day)) {
             throw new DuplicateLogException(habitId, day);
         }
 
-        HabitLog saved = logRepository.save(new HabitLog(date, habit));
+        HabitLog saved = logRepository.save(new HabitLog(day, habit));
         return toResponse(saved);
     }
 

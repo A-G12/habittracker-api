@@ -15,6 +15,9 @@ public class Habit {
     @Column(nullable = false)
     private String frequency;
 
+    @Column
+    private String description;
+
     public Habit() { }
 
     public Habit(Long id, String name, String frequency) {
@@ -29,4 +32,7 @@ public class Habit {
     public void setName(String name) { this.name = name; }
     public String getFrequency() { return frequency; }
     public void setFrequency(String frequency) { this.frequency = frequency; }
+    public String getDescription(){return description;}
+    public void setDescription(String description){ this.description = description;}
+
 }

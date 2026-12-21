@@ -22,7 +22,7 @@ public class HabitService {
     }
 
     private HabitResponse toResponse(Habit habit){
-        return new HabitResponse(habit.getId(), habit.getName(), habit.getFrequency());
+        return new HabitResponse(habit.getId(), habit.getName(), habit.getFrequency(), habit.getDescription());
     }
 
     public HabitResponse findById(Long id) {
@@ -38,6 +38,7 @@ public class HabitService {
 
     public HabitResponse create(HabitRequest request) {
         Habit habit = new Habit(null, request.name(),  request.frequency());
+        habit.setDescription(request.description());
         Habit saved = repository.save(habit);
         return toResponse(saved);
     }
@@ -51,6 +52,7 @@ public class HabitService {
             throw new HabitNotFoundException(id);
         }
         Habit habit = new Habit(id, request.name(), request.frequency());
+        habit.setDescription(request.description());
         Habit saved = repository.save(habit);
         return toResponse(saved);
     }

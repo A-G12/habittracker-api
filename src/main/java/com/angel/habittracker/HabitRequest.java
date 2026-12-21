@@ -11,5 +11,6 @@ public record HabitRequest(
 
         @NotBlank(message = "La frecuencia es obligatoria")
         @Pattern(regexp = "DAILY|WEEKLY", message = "La frecuencia debe ser DAILY o WEEKLY")
-        String frequency
+        String frequency,
+        String description
 ) { }

@@ -1,13 +1,17 @@
 package com.angel.habittracker;
 
+import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 import java.util.List;
 import java.time.LocalDate;
+import org.slf4j.Logger;
+import org.slf4j.ILoggerFactory;
 
 @Service
 public class HabitLogService {
     private HabitLogRepository logRepository;
     private HabitRepository habitRepository;
+    private static final Logger logger = LoggerFactory.getLogger(HabitLogService.class);
 
     public HabitLogService(HabitLogRepository logRepository, HabitRepository habitRepository) {
         this.logRepository = logRepository;
@@ -20,10 +24,12 @@ public class HabitLogService {
         Habit habit = habitRepository.findById(habitId).orElseThrow(() -> new HabitNotFoundException(habitId));
 
         if(logRepository.existsByHabitIdAndDate(habitId, day)) {
+            logger.warn("Registro duplicado rechazado: hábito {} en fecha {}", habitId, day);
             throw new DuplicateLogException(habitId, day);
         }
 
         HabitLog saved = logRepository.save(new HabitLog(day, habit));
+        logger.info("Registro creado: id {} para hábito {} en fecha {}", saved.getId(), habitId, day);
         return toResponse(saved);
     }
 
@@ -34,6 +40,8 @@ public class HabitLogService {
 
         List<LocalDate> dates = logRepository.findByHabitIdOrderByDateDesc(habitId)
                 .stream().map(log -> log.getDate()).toList();
+
+        logger.debug("Calculando racha del hábito {}: {} registros", habitId, dates.size());
 
         LocalDate expected = LocalDate.now();
         if (!dates.isEmpty() && !dates.get(0).equals(expected)) {

@@ -29,7 +29,7 @@ public class HabitLogService {
         }
 
         HabitLog saved = logRepository.save(new HabitLog(day, habit));
-        logger.info("Registro creado: id {} para hábito {} en fecha {}", saved.getId(), habitId, day);
+        logger.info("Registro creado: id {} para hábito {} con fecha {}", saved.getId(), habitId, day);
         return toResponse(saved);
     }
 
